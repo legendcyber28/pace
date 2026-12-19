@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pace - see where you rush</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Pace</h1>
+    <p class="lede">See where you rush when you talk. Rehearse a demo, an interview answer or a talk, and get back a map of the seconds where your breathing ran ahead of you.</p>
+  </header>
+
+  <section id="consent" class="panel">
+    <h2>Before it starts</h2>
+    <ul class="facts">
+      <li>It uses your camera. The video is measured on this machine and thrown away; nothing is recorded, uploaded or saved.</li>
+      <li>Two signals drive everything: your breathing rate and whether you are talking. Pulse is shown because it is free once breathing is measured.</li>
+      <li>Your API key stays in this process. The SmartSpectra SDK contacts Presage only to check the key and subscription; the measurement itself runs here.</li>
+      <li>This is a rehearsal tool. It is not a medical device and makes no health claims.</li>
+    </ul>
+    <div class="row">
+      <button id="start" class="primary">Start with my camera</button>
+      <button id="demo" class="ghost">Show me with a simulated signal</button>
+    </div>
+    <p id="consent-error" class="error" hidden></p>
+  </section>
+
+  <section id="live" class="panel" hidden>
+    <div class="live-head">
+      <div class="clock" id="clock">0:00</div>
+      <div class="tag" id="mode-tag"></div>
+      <button id="stop" class="ghost">Stop</button>
+    </div>
+
+    <div class="readouts">
+      <div class="readout">
+        <span class="label">Breathing</span>
+        <span class="value"><span id="br">--</span><small>br/min</small></span>
+        <span class="hint" id="br-hint">waiting for a stable read</span>
+      </div>
+      <div class="readout">
+        <span class="label">Pulse</span>
+        <span class="value"><span id="pulse">--</span><small>bpm</small></span>
+        <span class="hint" id="pulse-hint">needs about 20 seconds</span>
+      </div>
+      <div class="readout">
+        <span class="label">Speaking</span>
+        <span class="value"><span id="talking">--</span></span>
+        <span class="hint" id="talk-hint">detected from your face</span>
+      </div>
+    </div>
+
+    <div class="pace">
+      <div class="pace-head">
+        <span class="label">Pace against your own baseline</span>
+        <span class="hint" id="baseline-hint">baseline builds over the first 25 seconds</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="bar-fill"></div><div class="bar-marker" id="bar-marker"></div></div>
+      <div class="pace-legend"><span>slower</span><span>your baseline</span><span>rushing</span></div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-head"><span class="label">This session</span><span class="hint" id="timeline-hint"></span></div>
+      <div class="strip" id="strip"></div>
+    </div>
+
+    <video id="preview" playsinline muted hidden></video>
+  </section>
+
+  <section id="summary" class="panel" hidden>
+    <h2 id="summary-title">Session</h2>
+    <div class="stats">
+      <div><span class="value" id="s-talk">0s</span><span class="label">speaking</span></div>
+      <div><span class="value" id="s-rush">0s</span><span class="label">rushing</span></div>
+      <div><span class="value" id="s-base">--</span><span class="label">baseline</span></div>
+    </div>
+    <p id="summary-line" class="lede"></p>
+    <ol id="rush-list" class="rush-list"></ol>
+    <div class="row">
+      <button id="again" class="primary">Run it again</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>Not a medical device. General wellness and performance only - no diagnosis, no treatment, no advice.</p>
+  </footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
