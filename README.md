@@ -92,6 +92,24 @@ Windows x64.
   rushing reads as "normal" for that session.
 - The 15% threshold is a judgement call, not a measurement standard.
 
+## What it looks like
+
+All three screenshots are the simulated signal (`?sim=1`), which the app labels on screen. It is
+there so the interface can be seen without a camera or an API key.
+
+**Before it starts.** The consent panel is a screen you have to read, not a checkbox.
+
+![Consent panel before the camera opens](docs/consent.png)
+
+**Live.** Breathing rate against your own baseline, and a cell for every half second of the session.
+Red is speaking while breathing ran at least 15% above your baseline.
+
+![Live session, red cells where the breathing ran ahead of the baseline](docs/live.png)
+
+**Summary.** How long you spoke, how long of that was rushing, and the exact stretches.
+
+![Summary listing the seconds where the breathing ran ahead](docs/summary.png)
+
 ## Licence
 
 MIT.
